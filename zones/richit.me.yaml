@@ -1,37 +1,77 @@
 ---
-'':
+? ''
+: - octodns:
+      cloudflare:
+        auto-ttl: true
+        proxied: true
+    ttl: 300
+    type: AAAA
+    value: '100::'
+  - octodns:
+      cloudflare:
+        auto-ttl: true
+    ttl: 300
+    type: MX
+    values:
+    - exchange: route3.mx.cloudflare.net.
+      preference: 42
+    - exchange: route1.mx.cloudflare.net.
+      preference: 78
+    - exchange: route2.mx.cloudflare.net.
+      preference: 94
+  - type: TXT
+    values:
+    - google-site-verification=AXBEC-XVzxNypruvHJTZ-lYMqnsFPb5OmgygsDGw0Fw
+    - v=spf1 include:_spf.mx.cloudflare.net ~all
+'*':
+  octodns:
+    cloudflare:
+      auto-ttl: true
+  ttl: 300
+  type: AAAA
+  value: 2a01:4f9:3081:399c::307
+'*._domainkey':
+  octodns:
+    cloudflare:
+      auto-ttl: true
+  ttl: 300
+  type: TXT
+  value: v=DKIM1\; p=
+_discord:
+  octodns:
+    cloudflare:
+      auto-ttl: true
+  ttl: 300
+  type: TXT
+  value: dh=2c15394f1dc83305bea3823dc49d69bbe549ccc6
+_dmarc:
+  octodns:
+    cloudflare:
+      auto-ttl: true
+  ttl: 300
+  type: TXT
+  value: v=DMARC1\; p=none\; sp=none
+cf2024-1._domainkey:
+  octodns:
+    cloudflare:
+      auto-ttl: true
+  ttl: 300
+  type: TXT
+  value: v=DKIM1\; h=sha256\; k=rsa\; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAiweykoi+o48IOGuP7GR3X0MOExCUDY/BCRHoWBnh3rChl7WhdyCxW3jgq1daEjPPqoi7sJvdg5hEQVsgVRQP4DcnQDVjGMbASQtrY4WmB1VebF+RPJB2ECPsEDTpeiI5ZyUAwJaVX7r6bznU67g7LvFq35yIo4sdlmtZGV+i0H4cpYH9+3JJ78km4KXwaf9xUJCWF6nxeD+qG6Fyruw1Qlbds2r85U9dkNDVAS3gioCvELryh1TxKGiVTkg4wqHTyHfWsp7KD3WQHYJn0RyfJJu6YEmL77zonn7p2SRMvTMP3ZEXibnC9gz3nnhR6wcYL8Q7zXypKTMD58bTixDSJwIDAQAB
+em986804:
+  type: CNAME
+  value: return.smtp2go.net.
+link:
+  type: CNAME
+  value: track.smtp2go.net.
+ngx:
   octodns:
     cloudflare:
       auto-ttl: true
       proxied: true
   ttl: 300
   type: AAAA
-  value: '100::'
-'*':
-  octodns:
-    cloudflare:
-      auto-ttl: true
-  ttl: 300
-  type: A
-  value: 20.40.44.13
-'em1081819.coolify':
-  octodns:
-    cloudflare:
-      auto-ttl: true
-  ttl: 300
-  type: CNAME
-  value: return.smtp2go.net.
-'link.coolify':
-  octodns:
-    cloudflare:
-      auto-ttl: true
-  ttl: 300
-  type: CNAME
-  value: track.smtp2go.net.
-'s1081819._domainkey.coolify':
-  octodns:
-    cloudflare:
-      auto-ttl: true
-  ttl: 300
+  value: 2a01:4f9:3081:399c::307
+s986804._domainkey:
   type: CNAME
   value: dkim.smtp2go.net.
