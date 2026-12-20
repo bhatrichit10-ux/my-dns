@@ -6,6 +6,8 @@ providers:
   cloudflare:
     class: octodns_cloudflare.CloudflareProvider
     token: env/CLOUDFLARE_TOKEN
+    # Deletions require an explicit, reviewed configuration change.
+    delete_pcent_threshold: 0.0
 
 zones:
   richit.me.:
@@ -13,10 +15,6 @@ zones:
       - config
     targets:
       - cloudflare
-    safe_mode: false
-    exclude:
-      - type: AAAA
-        name: richit.me.
 
   richitb.com.:
     sources:
