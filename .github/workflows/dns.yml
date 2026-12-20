@@ -17,15 +17,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install octodns==1.22.0 octodns-cloudflare==2.0.1
-      - name: Export current DNS for reconciliation (read only)
+      - name: Preview DNS changes (read only)
         env:
           CLOUDFLARE_TOKEN: ${{ secrets.CLOUDFLARE_TOKEN }}
-        run: |
-          for zone in richit.me. richitb.com. debugcrew.tech.; do
-            octodns-dump --config-file=config.yaml --output-dir=live "$zone" cloudflare
-          done
-          python - <<'PY'
-          import pathlib, json
-          for path in sorted(pathlib.Path("live").glob("*.yaml")):
-              print("DNS_SNAPSHOT " + json.dumps({"path": "zones/" + path.name, "content": path.read_text()}))
-          PY
+        run: octodns-sync --config-file=config.yaml
