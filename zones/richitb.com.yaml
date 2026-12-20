@@ -5,6 +5,10 @@ em1081819:
 link:
   type: CNAME
   value: track.smtp2go.net.
+logchamps:
+  type: A
+  ttl: 300
+  value: 20.193.153.26
 s1081819._domainkey:
   type: CNAME
   value: dkim.smtp2go.net.
